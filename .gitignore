@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output (régénéré par Netlify à chaque déploiement)
+dist/
+.astro/
+
+# Env & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

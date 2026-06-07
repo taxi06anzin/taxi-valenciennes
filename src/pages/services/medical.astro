@@ -11,7 +11,7 @@ import { ShieldCheck, FileText, Heart, Ambulance } from 'lucide-react';
   <section class="bg-primary text-white py-16">
     <div class="container mx-auto px-4 text-center">
       <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Transport Médical Conventionné VSL</h1>
-      <p class="text-xl text-slate-300 max-w-2xl mx-auto mb-8">
+      <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8">
         Agréé par la Sécurité Sociale (CPAM) pour tous vos déplacements vers les hôpitaux, cliniques et centres de soins.
       </p>
     </div>
@@ -65,13 +65,36 @@ import { ShieldCheck, FileText, Heart, Ambulance } from 'lucide-react';
       <!-- Booking Column -->
       <div class="lg:pl-8">
         <div class="sticky top-24">
-          <div class="bg-slate-900 text-white p-6 rounded-xl mb-6 text-center">
+          <div class="bg-primary text-white p-6 rounded-xl mb-6 text-center">
             <Heart className="w-12 h-12 text-red-500 mx-auto mb-4 animate-pulse" />
             <p class="font-bold text-lg">Transport Assis Professionnalisé (TAP)</p>
-            <p class="text-sm text-slate-400">Véhicules climatisés, désinfectés et confortables.</p>
+            <p class="text-sm text-white/70">Véhicules climatisés, désinfectés et confortables.</p>
           </div>
           <WhatsAppForm client:load />
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h2 class="text-3xl font-bold font-heading text-primary mb-8 text-center">Questions fréquentes — Transport VSL</h2>
+      <div class="space-y-4">
+        {[
+          { q: "Qu'est-ce qu'un taxi conventionné CPAM (VSL) ?", a: "Un taxi conventionné est un taxi agréé par l'Assurance Maladie pour le transport assis de patients. Sur prescription médicale, vos trajets vers les lieux de soins sont pris en charge par la CPAM, avec tiers payant (pas d'avance de frais en ALD)." },
+          { q: "Suis-je remboursé à 100% ?", a: "La prise en charge est de 100% en affection longue durée (ALD), accident du travail, maternité ou hospitalisation. Dans les autres cas, le remboursement est de 65%, le complément pouvant être couvert par votre mutuelle." },
+          { q: "Quels documents dois-je préparer ?", a: "La prescription médicale de transport (bon de transport) signée par votre médecin et votre attestation de droits CPAM à jour. Nous gérons la télétransmission directement avec votre caisse." },
+          { q: "Transportez-vous vers les hôpitaux hors région ?", a: "Oui. Nous assurons les trajets vers le CHU de Lille (Oscar Lambret), les centres de dialyse et de radiothérapie, ainsi que les hôpitaux parisiens." },
+        ].map(item => (
+          <details class="group bg-surface rounded-xl shadow-soft border border-slate-100 p-5">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4">
+              {item.q}
+              <span class="text-accent group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-ink/75 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

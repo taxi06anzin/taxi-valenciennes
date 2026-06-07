@@ -1,4 +1,7 @@
-/taxi-conventionne-anzin.html  /taxi-conventionne-anzin  301
+# Anzin cédé à notre site dédié taxi-anzin.fr (anti-cannibalisation réseau)
+/taxi-conventionne-anzin        https://taxi-anzin.fr/  301
+/taxi-conventionne-anzin/       https://taxi-anzin.fr/  301
+/taxi-conventionne-anzin.html   https://taxi-anzin.fr/  301
 /taxi-conventionne-artres.html  /taxi-conventionne-artres  301
 /taxi-conventionne-aubry-du-hainaut.html  /taxi-conventionne-aubry-du-hainaut  301
 /taxi-conventionne-aulnoy-lez-valenciennes.html  /taxi-conventionne-aulnoy-lez-valenciennes  301
@@ -30,7 +33,10 @@
 /taxi-conventionne-saultain.html  /taxi-conventionne-saultain  301
 /taxi-conventionne-sebourg.html  /taxi-conventionne-sebourg  301
 /taxi-conventionne-thivencelle.html  /taxi-conventionne-thivencelle  301
-/taxi-conventionne-valenciennes-transport-cpam-100.html  /taxi-conventionne-valenciennes-transport-cpam-100  301
+# Doublon Valenciennes fusionné vers la page canonique
+/taxi-conventionne-valenciennes-transport-cpam-100        /taxi-conventionne-valenciennes  301
+/taxi-conventionne-valenciennes-transport-cpam-100/       /taxi-conventionne-valenciennes  301
+/taxi-conventionne-valenciennes-transport-cpam-100.html   /taxi-conventionne-valenciennes  301
 /taxi-conventionne-valenciennes.html  /taxi-conventionne-valenciennes  301
 /taxi-conventionne-verchain-maugre.html  /taxi-conventionne-verchain-maugre  301
 /taxi-conventionne-vicq.html  /taxi-conventionne-vicq  301

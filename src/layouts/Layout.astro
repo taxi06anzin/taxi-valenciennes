@@ -2,6 +2,12 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
+// Police Lexend auto-hébergée (RGPD-safe, conçue pour la lisibilité)
+import '@fontsource/lexend/400.css';
+import '@fontsource/lexend/500.css';
+import '@fontsource/lexend/600.css';
+import '@fontsource/lexend/700.css';
+import '@fontsource/lexend/800.css';
 
 interface Props {
 	title: string;
@@ -23,9 +29,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalURL} />
 		<title>{title}</title>
+
+		<!-- Open Graph / Réseaux sociaux -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Taxi Valenciennes" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={new URL('assets/hero-bg.svg', Astro.site)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={new URL('assets/hero-bg.svg', Astro.site)} />
         <LocalBusinessSchema city={city} />
 	</head>
-	<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-accent selection:text-white">
+	<body class="bg-surface text-ink font-sans antialiased selection:bg-accent selection:text-white">
 		<Header />
 		<main>
 			<slot />

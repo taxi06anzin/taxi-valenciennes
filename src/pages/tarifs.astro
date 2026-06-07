@@ -5,13 +5,13 @@ import { Briefcase, Clock, Map, Star } from 'lucide-react';
 ---
 
 <Layout 
-  title="Taxi Valenciennes | Tarifs Officiels 2024 et Devis" 
+  title="Taxi Valenciennes | Tarifs Officiels 2025 et Devis"
   description="Consultez les tarifs officiels de Taxi Valenciennes. Devis gratuit pour longues distances. Tarifs préfectoraux du Nord (59)."
 >
   <section class="bg-primary text-white py-16">
     <div class="container mx-auto px-4 text-center">
       <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Tarifs & Devis</h1>
-      <p class="text-xl text-slate-300 max-w-2xl mx-auto mb-8">
+      <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8">
         Transparence totale. Nos tarifs respectent strictement la réglementation préfectorale du Nord.
       </p>
     </div>
@@ -88,11 +88,11 @@ import { Briefcase, Clock, Map, Star } from 'lucide-react';
 
       <!-- Simulator / Contact -->
       <div class="lg:pl-8">
-        <div class="bg-slate-900 text-white p-8 rounded-2xl mb-8">
+        <div class="bg-primary text-white p-8 rounded-2xl mb-8">
           <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
             <Map className="text-accent" /> Estimation de trajet
           </h3>
-          <p class="mb-6 text-slate-300">
+          <p class="mb-6 text-white/80">
             Le prix final dépend de la circulation et de l'itinéraire exact. Pour un prix ferme, contactez-nous.
           </p>
           <div class="grid grid-cols-2 gap-4 text-center">
@@ -118,6 +118,29 @@ import { Briefcase, Clock, Map, Star } from 'lucide-react';
         <WhatsAppForm client:load />
       </div>
 
+    </div>
+  </section>
+
+  <!-- FAQ Tarifs -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h2 class="text-3xl font-bold font-heading text-primary mb-8 text-center">Questions fréquentes — Tarifs</h2>
+      <div class="space-y-4">
+        {[
+          { q: "Les tarifs sont-ils réglementés ?", a: "Oui. Nos tarifs respectent strictement l'arrêté préfectoral du Nord (59) : prise en charge 2,70 €, tarifs au kilomètre A/B/C/D et minimum de perception de 8 €. Le compteur horokilométrique est obligatoire et contrôlé." },
+          { q: "Comment est calculé le prix d'une course ?", a: "Le prix dépend de la distance, de l'horaire (jour/nuit, dimanche et jours fériés) et du type de trajet (aller simple ou aller-retour). Pour les longues distances (aéroports, Paris, Bruxelles), nous proposons un forfait fixe sur devis." },
+          { q: "Le transport médical est-il payant ?", a: "En transport conventionné CPAM avec prescription médicale, vous ne réglez rien en ALD (tiers payant intégral). Nous facturons directement votre caisse d'Assurance Maladie." },
+          { q: "Acceptez-vous la carte bancaire ?", a: "Oui, le règlement par carte bancaire et en espèces est accepté pour les courses privées. Demandez votre reçu au chauffeur." },
+        ].map(item => (
+          <details class="group bg-surface rounded-xl shadow-soft border border-slate-100 p-5">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4">
+              {item.q}
+              <span class="text-accent group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-ink/75 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>

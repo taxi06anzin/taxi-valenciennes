@@ -19,7 +19,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": type,
   "name": name,
-  "image": `${url}assets/hero-bg.jpg`,
+  "image": `${url}assets/hero-bg.svg`,
   "@id": `${url}#localbusiness`,
   "url": url,
   "telephone": "+33663039516",
@@ -48,6 +48,27 @@ const schema = {
     "@type": "City",
     "name": city
   },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "11",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Fritz M." },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Un service impeccable, un chauffeur bienveillant et ponctuel, un véhicule propre et confortable. Je recommande vivement pour mes déplacements entre la ville et l'aéroport de Lesquin."
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Moha I." },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Service irréprochable ! Trajets réguliers entre Valenciennes et l'aéroport de Bruxelles : chauffeurs ponctuels, professionnels et agréables."
+    }
+  ],
   "sameAs": [
     "https://taxi-valenciennes.fr"
   ]
