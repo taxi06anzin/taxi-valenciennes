@@ -13,7 +13,8 @@ function getHtmlFiles(dir, fileList = []) {
         if (fs.statSync(filePath).isDirectory()) {
             getHtmlFiles(filePath, fileList);
         } else {
-            if (path.extname(file) === '.html' && file !== '404.html') {
+            // Exclure 404 et les fichiers de vérification (Google, Bing…)
+            if (path.extname(file) === '.html' && file !== '404.html' && !/^google|^bing|^yandex/i.test(file)) {
                 fileList.push(filePath);
             }
         }
