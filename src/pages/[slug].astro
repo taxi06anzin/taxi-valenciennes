@@ -1,143 +1,73 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import cities from '../data/cities.json';
-import { CheckCircle, Ambulance, MapPin, Phone } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 
 export async function getStaticPaths() {
-  return cities.map(city => ({
-    params: { slug: city.slug },
-    props: { city },
-  }));
+  return cities.map(city => ({ params: { slug: city.slug }, props: { city } }));
 }
 
 const { city } = Astro.props;
+const neighbors = city.nearby
+  .map((slug: string) => cities.find(c => c.slug === slug))
+  .filter((entry: (typeof cities)[number] | undefined): entry is (typeof cities)[number] => Boolean(entry));
 
-// Maillage interne : 6 communes voisines (fenêtre glissante => varie par page)
-const idx = cities.findIndex(c => c.slug === city.slug);
-const neighbors = Array.from({ length: 6 }, (_, i) => cities[(idx + i + 1) % cities.length])
-  .filter(c => c.slug !== city.slug);
-
-// FAQ locale (contenu visible, citable par les IA)
-const faq = [
-  {
-    q: `Le transport en taxi VSL depuis ${city.name} est-il remboursé ?`,
-    a: `Oui. Sur prescription médicale de transport et selon votre situation (ALD, accident du travail, maternité…), votre trajet depuis ${city.name} (${city.cp}) est pris en charge à 65% ou 100% par la CPAM. Nous pratiquons le tiers payant : pas d'avance de frais en ALD.`,
+const localTips: Record<string, { heading: string; copy: string; url: string; label: string }> = {
+  'taxi-conventionne-valenciennes': {
+    heading: 'Gare de Valenciennes : convenir d’un point de rendez-vous',
+    copy: 'La gare SNCF est située place de la Gare. Pour une prise en charge réservée à l’avance, indiquez l’heure et le numéro du train, puis confirmez le lieu de rencontre avec le chauffeur. La réservation ne donne pas lieu à une prise en charge en file de station.',
+    url: 'https://www.garesetconnexions.sncf/fr/gares-services/valenciennes/infos-pratiques',
+    label: 'Consulter les informations officielles de la gare',
   },
-  {
-    q: `Quels documents fournir pour un VSL conventionné à ${city.name} ?`,
-    a: `Deux documents suffisent : la prescription médicale de transport (bon de transport) remplie par votre médecin, et votre attestation de droits CPAM à jour. Nous nous occupons de la télétransmission directement avec votre caisse.`,
-  },
-  {
-    q: `Vers quels hôpitaux pouvez-vous m'emmener depuis ${city.name} ?`,
-    a: `Nous desservons quotidiennement le CH de Valenciennes, la Polyclinique Vauban, la Clinique Tessier, le CHU de Lille (centre Oscar Lambret) ainsi que les centres de dialyse et de radiothérapie de la région et les hôpitaux parisiens.`,
-  },
-  {
-    q: `Comment réserver un taxi à ${city.name} ?`,
-    a: `Appelez le 06 63 03 95 16. En semaine de 8h à 18h pour une prise en charge rapide ; pour la nuit et le week-end, merci de réserver 24h à l'avance.`,
-  },
-];
+};
+const tip = localTips[city.slug];
+const isValenciennes = city.slug === "taxi-conventionne-valenciennes";
 ---
-
 <Layout
-  title={city.metaTitle || `Taxi à ${city.name} | Conventionné CPAM & VSL`}
-  description={city.metaDesc || `Réservez votre taxi à ${city.name}. Transport médical VSL conventionné CPAM. Lun-Ven 8h-18h. Nuit/Week-end sur réservation 24h avant.`}
+  title={isValenciennes ? "Transport assis à Valenciennes : préparer votre trajet" : `Taxi conventionné à ${city.name} | Démarches et trajet`}
+  description={`Transport assis sur prescription et courses locales à ${city.name} (${city.cp}). Documents à vérifier et trajet à demander au 06 63 03 95 16.`}
   city={city.name}
 >
-  <!-- Hero ville -->
-  <section class="relative bg-primary text-white py-20">
-    <div class="container mx-auto px-4 text-center">
-      <h1 class="text-3xl md:text-5xl font-bold font-heading mb-6 max-w-4xl mx-auto">
-        {city.h1 || `Taxi VSL Conventionné à ${city.name}`}
-      </h1>
-      <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8">
-        Votre chauffeur de taxi VSL conventionné CPAM intervient sur <strong>{city.name} ({city.cp})</strong> et ses environs pour tous vos trajets médicaux ou privés.
+  <section class="bg-primary text-white py-14 md:py-20">
+    <div class="container mx-auto px-4 max-w-4xl text-center">
+      <h1 class="text-3xl md:text-5xl font-bold font-heading mb-5">{isValenciennes ? "Préparer un transport assis à Valenciennes" : `Taxi à ${city.name} sur réservation`}</h1>
+      <p class="text-lg text-white/85 max-w-2xl mx-auto mb-6">
+        Un départ ou une arrivée à <strong>{city.name} ({city.cp})</strong> ? Appelez pour vérifier le trajet, le créneau et le point de rendez-vous.
       </p>
-      <div class="flex justify-center gap-4">
-        <a href="tel:0663039516" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold py-4 px-8 rounded-full shadow-soft transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <Phone className="w-5 h-5" /> 06 63 03 95 16
-        </a>
-      </div>
+      <a href="tel:+33663039516" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-primary font-bold py-4 px-6 rounded-full shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <Phone className="w-5 h-5" aria-hidden="true" /> 06 63 03 95 16
+      </a>
+      <p class="mt-4 text-sm text-white/80">Du lundi au vendredi, de 8 h à 18 h.</p>
     </div>
   </section>
 
-  <!-- Contenu local -->
-  <section class="py-16">
-    <div class="container mx-auto px-4 max-w-4xl">
-      <div class="prose prose-lg mx-auto text-ink/80">
-        <h2 class="text-primary font-heading">Service de Taxi VSL à {city.name}</h2>
-        <p>
-          Besoin d'un taxi au départ ou à l'arrivée de <strong>{city.name}</strong> ({city.cp}) ? Notre société de taxi valenciennoise assure une desserte quotidienne de votre commune. Que ce soit pour une consultation à l'hôpital, un train à prendre ou une course urgente, nous sommes à votre disposition.
-        </p>
-
-        <div class="bg-medical/10 border-l-4 border-medical p-6 my-8 rounded-r-xl not-prose">
-          <h3 class="text-medical-dark font-bold text-lg mb-2">Transport Médical Conventionné</h3>
-          <p class="m-0 text-ink/80">
-            Nous sommes agréés CPAM pour le transport de malades assis. Si vous résidez à {city.name} et avez une prescription médicale de transport, vous bénéficiez du tiers payant (100% ou 65%).
-          </p>
-        </div>
-
-        <h3>Pourquoi choisir notre taxi à {city.name} ?</h3>
-        <ul class="space-y-2 list-none pl-0 not-prose">
-          <li class="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-medical flex-shrink-0" /> <strong>Connaissance parfaite</strong> des rues de {city.name} et de l'accès aux hôpitaux.</li>
-          <li class="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-medical flex-shrink-0" /> <strong>Ponctualité garantie</strong> pour vos rendez-vous médicaux.</li>
-          <li class="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-medical flex-shrink-0" /> <strong>Véhicules confortables</strong> et climatisés.</li>
-          <li class="flex items-center gap-2"><CheckCircle className="w-5 h-5 text-medical flex-shrink-0" /> <strong>Aide administrative</strong> pour vos dossiers CPAM (tiers payant).</li>
-        </ul>
-
-        <h3>Établissements desservis depuis {city.name}</h3>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 not-prose text-sm font-medium text-ink/80">
-          <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> CH de Valenciennes</li>
-          <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Polyclinique Vauban</li>
-          <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Clinique Tessier</li>
-          <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> CHU Lille (Oscar Lambret)</li>
-          <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Centres de dialyse</li>
-          <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Hôpitaux parisiens</li>
-        </ul>
-
-        <p class="text-sm not-prose mt-6">
-          Voir aussi : <a href="/services/medical" class="text-medical-dark font-semibold hover:underline">notre service de transport médical VSL</a> ·
-          <a href="/tarifs" class="text-medical-dark font-semibold hover:underline">nos tarifs réglementés</a> ·
-          <a href="/zones" class="text-medical-dark font-semibold hover:underline">toutes les communes desservies</a>.
-        </p>
+  <section class="py-12">
+    <div class="container mx-auto px-4 max-w-4xl space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold font-heading text-primary mb-3">Préparer votre course à {city.name}</h2>
+        <p class="text-ink/80 mb-4">Préparez vos adresses de départ et d’arrivée, le jour, l’heure souhaitée et le nombre de voyageurs. Indiquez vos bagages et, si vous avez une correspondance, l’heure du train ou du vol. Votre course n’est retenue qu’après confirmation.</p>
+        <p class="text-ink/80"><a href="/tarifs/" class="text-primary font-semibold underline">Consulter les informations tarifaires</a> avant de demander une estimation.</p>
       </div>
-
-      <!-- FAQ locale -->
-      <div class="mt-16 max-w-3xl mx-auto">
-        <h2 class="text-2xl font-bold font-heading text-primary mb-6">Questions fréquentes — Taxi {city.name}</h2>
-        <div class="space-y-4">
-          {faq.map(item => (
-            <details class="group bg-white rounded-xl shadow-soft border border-slate-100 p-5">
-              <summary class="font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4">
-                {item.q}
-                <span class="text-accent group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-              </summary>
-              <p class="mt-3 text-ink/75 text-[0.95rem] leading-relaxed">{item.a}</p>
-            </details>
-          ))}
-        </div>
+      {tip && <div>
+        <h2 class="text-2xl font-bold font-heading text-primary mb-3">{tip.heading}</h2>
+        <p class="text-ink/80 mb-3">{tip.copy}</p>
+        <a href={tip.url} class="text-primary font-semibold underline">{tip.label}</a>
+      </div>}
+      <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl">
+        <h2 class="font-bold text-lg text-primary mb-2">Pour un rendez-vous médical</h2>
+        <p class="text-ink/80 mb-3">Si un transport assis professionnalisé est prescrit, vérifiez l’éligibilité du trajet auprès de votre caisse et le conventionnement du transporteur avant de réserver.</p>
+        <a href="/services/medical/" class="text-primary font-semibold underline">Prescription et prise en charge du taxi conventionné</a>
       </div>
-
-      <!-- Maillage communes voisines -->
-      <div class="mt-16 max-w-3xl mx-auto">
-        <h2 class="text-xl font-bold font-heading text-primary mb-4 flex items-center gap-2">
-          <MapPin className="w-5 h-5 text-accent" /> Communes voisines desservies
-        </h2>
+      <div>
+        <h2 class="text-xl font-bold font-heading text-primary mb-4 flex items-center gap-2"><MapPin className="w-5 h-5 text-accent" aria-hidden="true" /> Communes voisines</h2>
         <div class="flex flex-wrap gap-2">
           {neighbors.map(n => (
-            <a href={`/${n.slug}`} class="text-sm bg-white border border-slate-200 rounded-full px-4 py-2 text-ink/80 hover:border-accent hover:text-primary transition-colors">
-              Taxi {n.name}
+            <a href={`/${n.slug}/`} class="text-sm bg-white border border-slate-200 rounded-full px-4 py-2 text-ink/80 hover:border-accent hover:text-primary transition-colors">
+              {n.name}
             </a>
           ))}
+          <a href="/zones/" class="text-sm bg-white border border-slate-200 rounded-full px-4 py-2 text-primary font-semibold">Toutes les communes</a>
         </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="mt-16 bg-primary text-white p-8 rounded-3xl text-center shadow-card">
-        <h2 class="text-2xl font-bold mb-4">Réservez votre course à {city.name}</h2>
-        <p class="mb-8 text-white/80">Estimation immédiate, prise en charge CPAM, sans surprise.</p>
-        <a href="tel:0663039516" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold py-4 px-8 rounded-full transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <Phone className="w-5 h-5" /> Commandez votre Taxi
-        </a>
       </div>
     </div>
   </section>
