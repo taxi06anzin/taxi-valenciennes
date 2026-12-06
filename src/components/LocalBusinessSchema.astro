@@ -1,57 +1,30 @@
 ---
-interface Props {
-  type?: 'LocalBusiness' | 'TaxiService';
-  name?: string;
-  description?: string;
-  city?: string;
-  url?: string;
-}
-
-const { 
-  type = 'TaxiService',
-  name = 'Taxi Valenciennes', 
-  description = 'Taxi conventionné CPAM VSL à Valenciennes et agglomération. Transport médical assis, gare et aéroport 24h/24.',
-  city = 'Valenciennes',
-  url = Astro.site
-} = Astro.props;
-
-const schema = {
-  "@context": "https://schema.org",
-  "@type": type,
-  "name": name,
-  "image": `${url}assets/hero-bg.svg`,
-  "@id": `${url}#localbusiness`,
-  "url": url,
-  "telephone": "+33663039516",
-  "priceRange": "€€",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Valenciennes",
-    "postalCode": "59300",
-    "addressRegion": "Hauts-de-France",
-    "addressCountry": "FR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 50.3584,
-    "longitude": 3.5233
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "08:00",
-      "closes": "18:00"
-    }
-  ],
-  "areaServed": {
-    "@type": "City",
-    "name": city
-  },
-  "sameAs": [
-    "https://taxi-valenciennes.fr"
-  ]
-};
+import { business } from "../data/business";
+const { city = "Valenciennes", service }: {city?: string;service?: string} = Astro.props;
+const base = Astro.site!.href;
+const id = `${base}#entreprise`;
+const graph: unknown[] = [{
+  "@type": "LocalBusiness",
+  "@id": id,
+  name: business.name,
+  url: base,
+  image: new URL("assets/taxi-valenciennes-social.png", base).href,
+  telephone: business.phoneIntl,
+  areaServed: { "@type": "City", name: "Valenciennes" },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: business.days,
+    opens: business.opens,
+    closes: business.closes
+  }],
+  sameAs: [business.profile]
+}];
+if (service) graph.push({
+  "@type": "TaxiService",
+  "@id": new URL(Astro.url.pathname, base).href + "#service",
+  name: service,
+  provider: { "@id": id },
+  areaServed: { "@type": "City", name: city },
+});
 ---
-
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />

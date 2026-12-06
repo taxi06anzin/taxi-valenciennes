@@ -1,100 +1,88 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import WhatsAppForm from '../../components/WhatsAppForm';
-import { ShieldCheck, FileText, Heart, Ambulance } from 'lucide-react';
+import { Phone } from 'lucide-react';
+
+const ameli = "https://www.ameli.fr/assure/remboursements/rembourse/frais-transport";
+const ald = "https://www.ameli.fr/exercice-coordonne/actualites/suppression-de-l-ald-non-exonerante-des-motifs-de-prise-en-charge-des-transports";
+const ch = "https://www.ch-valenciennes.fr/accueil-2/patients-et-proches/hospitalisations-ch-valenciennes/preparez-votre-sejour-au-ch-de-valenciennes/";
+const faq = [
+  {
+    q: "Taxi conventionné, VSL ou ambulance : quelle différence ?",
+    a: "Le taxi conventionné et le véhicule sanitaire léger (VSL) sont deux services distincts qui peuvent assurer un transport assis professionnalisé. L’ambulance répond à d’autres besoins, par exemple un trajet allongé ou une surveillance. Le médecin prescrit le mode adapté à votre état.",
+  },
+  {
+    q: "Quel remboursement pour un taxi conventionné en 2026 ?",
+    a: "Quand le trajet est éligible, l’Assurance Maladie rembourse généralement 55 % sur la base du tarif conventionnel, dans la limite de la dépense engagée. La prise en charge à 100 % concerne seulement certaines situations prévues par les textes. Une hospitalisation n’ouvre pas automatiquement droit à 100 %.",
+  },
+  {
+    q: "Que change l’ALD non exonérante depuis le 1er octobre 2026 ?",
+    a: "Pour une prescription médicale de transport établie à partir du 1er octobre 2026, une ALD non exonérante ne suffit plus à elle seule. Un autre motif de prise en charge peut s’appliquer, par exemple un transport lié à une hospitalisation. Des règles spécifiques existent pour certains mineurs : renseignez-vous auprès de votre caisse.",
+  },
+  {
+    q: "Le tiers payant signifie-t-il que je n’aurai rien à payer ?",
+    a: "Non. Le tiers payant dispense d’avancer la part prise en charge ; il ne signifie pas que le trajet est remboursé intégralement. Demandez les modalités avant le départ et vérifiez ce qui peut rester à votre charge.",
+  },
+  {
+    q: "La prescription suffit-elle pour les déplacements longs ?",
+    a: "Certains déplacements, notamment au-delà de 150 km à l’aller, nécessitent aussi l’accord préalable de votre caisse. Vérifiez la démarche avec votre médecin ou votre caisse avant le trajet.",
+  },
+];
 ---
-
-<Layout 
-  title="Taxi VSL Valenciennes | Transport Médical Conventionné CPAM"
-  description="Taxi conventionné CPAM à Valenciennes pour transport médical (VSL). Prise en charge 100% ALD, dialyse, radiothérapie, hospitalisation. Tiers payant intégral."
+<Layout
+  title="Taxi conventionné à Valenciennes : prescription et remboursement"
+  description="Taxi conventionné à Valenciennes : différence avec un VSL, prescription médicale, conditions de remboursement et accès au Centre hospitalier de Valenciennes."
 >
-  <section class="bg-primary text-white py-16">
-    <div class="container mx-auto px-4 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Transport Médical Conventionné VSL</h1>
-      <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8">
-        Agréé par la Sécurité Sociale (CPAM) pour tous vos déplacements vers les hôpitaux, cliniques et centres de soins.
-      </p>
+  <section class="bg-primary text-white py-14 md:py-20">
+    <div class="container mx-auto px-4 max-w-4xl text-center">
+      <p class="uppercase tracking-wider text-sm font-bold text-white/85 mb-4">Guide pratique · Transport médical assis</p>
+      <h1 class="text-3xl md:text-5xl font-bold font-heading mb-5">Taxi conventionné à Valenciennes</h1>
+      <p class="text-lg text-white/85 max-w-2xl mx-auto mb-6">Vous préparez un rendez-vous médical ? Voici les documents à prévoir et les conditions à vérifier avant de demander un trajet.</p>
+      <a href="tel:+33663039516" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-primary font-bold py-4 px-6 rounded-full shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <Phone className="w-5 h-5" aria-hidden="true" /> Appeler le 06 63 03 95 16
+      </a>
+      <p class="mt-4 text-sm text-white/80">Du lundi au vendredi de 8 h à 18 h. Disponibilité et conventionnement du transporteur à confirmer avant la course.</p>
     </div>
   </section>
 
-  <section class="py-16">
-    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-12">
-      <!-- Info Column -->
-      <div class="space-y-8">
-        <div class="prose prose-lg text-slate-600">
-          <h2 class="text-primary font-heading">Votre santé, notre priorité</h2>
-          <p>
-            Nous assurons quotidiennement le transport de patients assis vers les principaux établissements de santé de la région Hauts-de-France et de Belgique.
-          </p>
-          
-          <div class="grid grid-cols-1 gap-6 my-8">
-            <div class="bg-green-50 p-6 rounded-xl border border-green-100 flex gap-4">
-              <ShieldCheck className="w-10 h-10 text-green-600 flex-shrink-0" />
-              <div>
-                <h3 class="text-green-900 font-bold text-lg m-0">Tiers Payant Accepté</h3>
-                <p class="text-green-800 m-0 text-sm mt-1">
-                  Pas d'avance de frais si vous êtes en ALD (100%). Nous gérons la télétransmission directement avec votre caisse.
-                </p>
-              </div>
-            </div>
-
-            <div class="bg-amber-50 p-6 rounded-xl border border-amber-100 flex gap-4">
-              <FileText className="w-10 h-10 text-amber-600 flex-shrink-0" />
-              <div>
-                <h3 class="text-amber-900 font-bold text-lg m-0">Documents Nécessaires</h3>
-                <p class="text-amber-800 m-0 text-sm mt-1">
-                  1. Prescription Médicale de Transport (Bon de transport)<br/>
-                  2. Attestation de droits CPAM à jour
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <h3>Nous desservons régulièrement :</h3>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 not-prose text-sm font-medium text-slate-700">
-            <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> CH Valenciennes</li>
-            <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Polyclinique Vauban</li>
-            <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Clinique Tessier</li>
-            <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> CHR Lille (Oscar Lambret)</li>
-            <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Hôpitaux Parisiens</li>
-            <li class="flex items-center gap-2"><Ambulance className="w-4 h-4 text-medical" /> Centres de Dialyse</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Booking Column -->
-      <div class="lg:pl-8">
-        <div class="sticky top-24">
-          <div class="bg-primary text-white p-6 rounded-xl mb-6 text-center">
-            <Heart className="w-12 h-12 text-red-500 mx-auto mb-4 animate-pulse" />
-            <p class="font-bold text-lg">Transport Assis Professionnalisé (TAP)</p>
-            <p class="text-sm text-white/70">Véhicules climatisés, désinfectés et confortables.</p>
-          </div>
-          <WhatsAppForm client:load />
-        </div>
-      </div>
+  <section class="py-12">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <h2 class="text-2xl md:text-3xl font-bold font-heading text-primary mb-6">Avant de réserver : trois points à vérifier</h2>
+      <ol class="grid md:grid-cols-3 gap-4">
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-5"><h3 class="font-bold mb-2">1. La prescription</h3><p>Votre médecin établit la <strong>prescription médicale de transport</strong>, parfois appelée « bon de transport ». Vérifiez le mode prescrit et si un accord préalable est nécessaire.</p></li>
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-5"><h3 class="font-bold mb-2">2. Le transporteur</h3><p>Confirmez que le taxi affecté à la course est conventionné et adapté au mode prescrit. Demandez quels justificatifs présenter et préparez votre carte Vitale.</p></li>
+        <li class="rounded-xl border border-slate-200 bg-slate-50 p-5"><h3 class="font-bold mb-2">3. Le paiement</h3><p>Vérifiez les conditions de remboursement et demandez avant la course si le tiers payant s’applique.</p></li>
+      </ol>
+      <p class="mt-5 text-ink/80">Préparez vos adresses, votre horaire et le point de dépose. N’envoyez pas votre prescription, votre numéro de sécurité sociale ni d’informations médicales par une messagerie ordinaire.</p>
+      <p class="mt-3 text-ink/80">Cette page concerne uniquement le taxi pour le transport assis programmé. Si le médecin prescrit un autre mode, contactez le transporteur correspondant. En cas d’urgence vitale, appelez le 15 ou le 112.</p>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4 max-w-3xl">
-      <h2 class="text-3xl font-bold font-heading text-primary mb-8 text-center">Questions fréquentes — Transport VSL</h2>
-      <div class="space-y-4">
-        {[
-          { q: "Qu'est-ce qu'un taxi conventionné CPAM (VSL) ?", a: "Un taxi conventionné est un taxi agréé par l'Assurance Maladie pour le transport assis de patients. Sur prescription médicale, vos trajets vers les lieux de soins sont pris en charge par la CPAM, avec tiers payant (pas d'avance de frais en ALD)." },
-          { q: "Suis-je remboursé à 100% ?", a: "La prise en charge est de 100% en affection longue durée (ALD), accident du travail, maternité ou hospitalisation. Dans les autres cas, le remboursement est de 65%, le complément pouvant être couvert par votre mutuelle." },
-          { q: "Quels documents dois-je préparer ?", a: "La prescription médicale de transport (bon de transport) signée par votre médecin et votre attestation de droits CPAM à jour. Nous gérons la télétransmission directement avec votre caisse." },
-          { q: "Transportez-vous vers les hôpitaux hors région ?", a: "Oui. Nous assurons les trajets vers le CHU de Lille (Oscar Lambret), les centres de dialyse et de radiothérapie, ainsi que les hôpitaux parisiens." },
-        ].map(item => (
-          <details class="group bg-surface rounded-xl shadow-soft border border-slate-100 p-5">
+  <section class="py-10 bg-slate-50">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold font-heading text-primary mb-4">Préparer votre trajet au Centre hospitalier de Valenciennes</h2>
+      <p class="mb-3">Avant le départ, vérifiez l’entrée et le bâtiment indiqués sur votre convocation. Pour le retour, précisez si votre heure de sortie est connue ou si elle reste à confirmer.</p>
+      <a href={ch} class="text-primary font-semibold underline">Consulter les conseils et accès du Centre hospitalier</a>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-bold font-heading text-primary mb-6">Questions fréquentes sur le taxi conventionné</h2>
+      <div class="space-y-3">
+        {faq.map(item => (
+          <details class="group bg-white rounded-xl border border-slate-200 p-5">
             <summary class="font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4">
-              {item.q}
-              <span class="text-accent group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
+              <span>{item.q}</span>
+              <span class="text-accent group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-ink/75 leading-relaxed">{item.a}</p>
+            <p class="mt-3 text-ink/80 leading-relaxed">{item.a}</p>
           </details>
         ))}
+      </div>
+      <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+        <a href={ameli} class="text-primary font-semibold underline">Assurance Maladie : frais de transport</a>
+        <a href={ald} class="text-primary font-semibold underline">Assurance Maladie : ALD non exonérante</a>
+        <a href="/zones/" class="text-primary font-semibold underline">Communes du secteur</a>
       </div>
     </div>
   </section>

@@ -1,58 +1,50 @@
 ---
+import { business } from "../data/business";
+const active = Astro.url.pathname;
+const pages = [
+  { href: "/", name: "Accueil" }, { href: "/services/", name: "Services" },
+  { href: "/services/gare/", name: "Gare" }, { href: "/tarifs/", name: "Tarifs" },
+  { href: "/contact/", name: "Contact" },
+];
 ---
 <header class="bg-primary text-white sticky top-0 z-50 shadow-lg">
-  <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
-    <a href="/" class="text-2xl font-bold font-heading flex items-center gap-2 hover:text-accent transition-colors">
-      <span class="text-3xl">🚖</span> Taxi Valenciennes
-    </a>
-
-    <!-- Mobile Menu Button -->
-    <button id="menu-toggle" class="md:hidden text-white focus:outline-none" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-    </button>
-    
-    <!-- Desktop Nav -->
-    <nav class="hidden md:block">
-      <ul class="flex gap-6 font-medium">
-        <li><a href="/" class="hover:text-accent transition-colors">Accueil</a></li>
-        <li><a href="/services" class="hover:text-accent transition-colors">Services</a></li>
-        <li><a href="/tarifs" class="hover:text-accent transition-colors">Tarifs</a></li>
-        <li><a href="/contact" class="hover:text-accent transition-colors">Contact</a></li>
+  <div class="container mx-auto px-3 py-2 flex justify-between items-center gap-2">
+    <a href="/" class="text-sm sm:text-xl font-bold min-w-0" aria-label="Taxi Valenciennes, accueil">{business.name}</a>
+    <nav class="hidden lg:block" aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-5">
+        {pages.map(page => <li><a href={page.href} aria-current={active === page.href ? "page" : undefined} class="underline-offset-4 hover:underline">{page.name}</a></li>)}
       </ul>
     </nav>
-
-    <div class="hidden md:flex items-center gap-4">
-      <a href="tel:0663039516" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition-all border border-white/20 font-bold">
-        📞 06 63 03 95 16
+    <div class="flex items-center gap-2 shrink-0">
+      <a href={business.phoneHref} aria-label={`Appeler Taxi Valenciennes au ${business.phoneLabel}`} class="min-h-11 inline-flex items-center rounded-full bg-white px-3 text-primary text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <span class="lg:hidden">Appeler</span><span class="hidden lg:inline">Appeler le {business.phoneLabel}</span>
       </a>
+      <button id="menu-toggle" type="button" class="hidden min-h-11 min-w-11 items-center justify-center lg:!hidden focus-visible:outline focus-visible:outline-white rounded" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
     </div>
-
-    <!-- Mobile Menu (Hidden by default) -->
-    <nav id="mobile-menu" class="hidden w-full md:hidden mt-4 bg-slate-800 rounded-lg p-4">
-      <ul class="flex flex-col gap-4 font-medium text-center">
-        <li><a href="/" class="block py-2 hover:text-accent transition-colors">Accueil</a></li>
-        <li><a href="/services" class="block py-2 hover:text-accent transition-colors">Services</a></li>
-        <li><a href="/tarifs" class="block py-2 hover:text-accent transition-colors">Tarifs</a></li>
-        <li><a href="/contact" class="block py-2 hover:text-accent transition-colors">Contact</a></li>
-        <li>
-          <a href="tel:0663039516" class="block bg-accent text-white px-4 py-3 rounded-lg font-bold">
-            📞 Appeler
-          </a>
-        </li>
-      </ul>
-    </nav>
   </div>
+  <nav id="mobile-menu" hidden class="lg:hidden container mx-auto px-4 pb-4 max-h-[60dvh] overflow-y-auto" aria-label="Navigation mobile">
+    <ul class="grid grid-cols-2 gap-2">
+      {pages.map(page => <li><a href={page.href} aria-current={active === page.href ? "page" : undefined} class="min-h-11 flex items-center rounded px-2 hover:underline">{page.name}</a></li>)}
+    </ul>
+  </nav>
+  <noscript><div class="lg:hidden px-4 pb-3 flex flex-wrap gap-3 text-sm"><a class="underline" href="/services/">Services</a><a class="underline" href="/tarifs/">Tarifs</a><a class="underline" href="/contact/">Contact</a></div></noscript>
 </header>
-
 <script>
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      const isExpanded = mobileMenu.classList.contains('hidden') ? 'false' : 'true';
-      menuToggle.setAttribute('aria-expanded', isExpanded);
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+  if (toggle && menu) {
+    toggle.classList.replace("hidden", "inline-flex");
+    const show = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    };
+    toggle.addEventListener("click", () => show(menu.hidden));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !menu.hidden) { show(false); toggle.focus(); }
     });
+    matchMedia("(min-width: 1024px)").addEventListener("change", () => show(false));
   }
 </script>

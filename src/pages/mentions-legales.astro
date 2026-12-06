@@ -1,75 +1,32 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { business } from "../data/business";
 ---
-
-<Layout
-  title="Mentions Légales | Taxi Valenciennes"
-  description="Mentions légales de Taxi Valenciennes : éditeur, hébergeur, propriété intellectuelle et données personnelles (RGPD)."
->
-  <section class="bg-primary text-white py-16">
-    <div class="container mx-auto px-4 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold font-heading mb-4">Mentions Légales</h1>
-      <p class="text-lg text-white/80 max-w-2xl mx-auto">
-        Informations légales conformément à la loi n°2004-575 du 21 juin 2004 (LCEN).
-      </p>
-    </div>
-  </section>
-
-  <section class="py-16">
-    <div class="container mx-auto px-4 max-w-3xl prose prose-lg prose-headings:font-heading prose-headings:text-primary">
-      <div class="bg-medical/10 border-l-4 border-medical p-4 rounded-r-lg not-prose mb-10 text-sm text-ink/80">
-        ℹ️ Quelques champs restent à confirmer par l'exploitant (forme juridique, nom du gérant,
-        adresse du siège, assurance) — repérés par <code>[…]</code>.
-      </div>
-
-      <h2>1. Éditeur du site</h2>
-      <p>
-        <strong>VTAXI</strong> — nom commercial : Taxi Valenciennes<br />
-        Forme juridique : [à compléter]<br />
-        Gérant / Responsable de la publication : [Nom du gérant]<br />
-        Adresse du siège : [à compléter], 59410 Anzin<br />
-        SIRET (siège) : 890 351 554 00021 — Code APE : 4932Z (Transports de voyageurs par taxis)<br />
-        Autorisation de stationnement (ADS / licence taxi) : n°6 — Anzin<br />
-        TVA intracommunautaire : [le cas échéant]<br />
-        Téléphone : <a href="tel:0663039516">06 63 03 95 16</a><br />
-        Email : <a href="mailto:contact@taxi-valenciennes.fr">contact@taxi-valenciennes.fr</a>
-      </p>
-
-      <h2>2. Hébergeur</h2>
-      <p>
-        Le site est hébergé par <strong>Netlify, Inc.</strong><br />
-        512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis<br />
-        <a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a>
-      </p>
-
-      <h2>3. Assurance professionnelle</h2>
-      <p>
-        Responsabilité civile professionnelle souscrite auprès de [Compagnie d'assurance],
-        couvrant l'activité de transport de personnes sur le territoire français.
-      </p>
-
-      <h2>4. Propriété intellectuelle</h2>
-      <p>
-        L'ensemble des contenus de ce site (textes, logos, images, charte graphique) est la
-        propriété exclusive de Taxi Valenciennes, sauf mention contraire. Toute reproduction
-        sans autorisation écrite est interdite.
-      </p>
-
-      <h2>5. Données personnelles (RGPD)</h2>
-      <p>
-        Les informations transmises via le formulaire de contact ou par téléphone sont
-        utilisées uniquement pour traiter votre demande de réservation et ne sont jamais
-        cédées à des tiers. Conformément au RGPD, vous disposez d'un droit d'accès, de
-        rectification et de suppression de vos données : écrivez à
-        <a href="mailto:contact@taxi-valenciennes.fr">contact@taxi-valenciennes.fr</a>.
-        Les polices d'écriture du site sont auto-hébergées (aucune donnée transmise à un tiers).
-      </p>
-
-      <h2>6. Cookies</h2>
-      <p>
-        Ce site n'utilise pas de cookies de suivi publicitaire. [Mettre à jour si un outil de
-        mesure d'audience est ajouté ultérieurement.]
-      </p>
-    </div>
-  </section>
+<Layout title="Mentions légales | Taxi Valenciennes" description="Informations sur l’éditeur, l’hébergement et le traitement des demandes de course sur taxi-valenciennes.fr.">
+  <section class="bg-primary text-white py-12"><div class="mx-auto max-w-3xl px-4 text-center"><h1 class="text-4xl font-bold">Mentions légales</h1></div></section>
+  <section class="py-12"><div class="mx-auto max-w-3xl px-4 space-y-8">
+    <article>
+      <h2 class="text-2xl font-bold text-primary mb-3">Éditeur du site</h2>
+      <p><strong>VTAXI-LILLE</strong>, société par actions simplifiée unipersonnelle.<br />
+      SIREN 890 351 554 · SIRET 890 351 554 00021.<br />
+      Siège social : 89 rue du Marais, 59160 Lille. Il s’agit du siège administratif, pas d’une adresse d’accueil.<br />
+      Président et directeur de la publication : Kamel Khali.</p>
+      <p class="mt-3">Téléphone pour les demandes Valenciennes : <a class="underline" href={business.phoneHref}>{business.phoneLabel}</a>.<br />
+      Pour une question sur le site ou l’exercice de vos droits : <a class="underline break-all" href="mailto:contact@taxi-valenciennes.fr">contact@taxi-valenciennes.fr</a>.</p>
+      <p class="mt-3"><a class="underline" href="https://annuaire-entreprises.data.gouv.fr/entreprise/vtaxi-lille-890351554">Consulter l’Annuaire officiel des entreprises</a></p>
+    </article>
+    <article>
+      <h2 class="text-2xl font-bold text-primary mb-3">Hébergement</h2>
+      <p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis. <a class="underline" href="https://www.netlify.com/">Site de Netlify</a>.</p>
+    </article>
+    <article>
+      <h2 class="text-2xl font-bold text-primary mb-3">Données personnelles</h2>
+      <p>Ce site ne propose plus de formulaire de réservation. Lorsque vous appelez, seules les informations nécessaires pour répondre à votre demande et organiser la course sont demandées. N’envoyez pas de document ou de données de santé par e-mail ordinaire. Les liens externes, dont la fiche Google, mènent à des services indépendants.</p>
+      <p class="mt-3">Pour demander l’accès à vos données, leur rectification ou leur effacement selon les règles applicables, écrivez à <a class="underline break-all" href="mailto:contact@taxi-valenciennes.fr">contact@taxi-valenciennes.fr</a>. Vous pouvez également <a class="underline" href="https://www.cnil.fr/fr/plaintes">saisir la CNIL</a>.</p>
+    </article>
+    <article>
+      <h2 class="text-2xl font-bold text-primary mb-3">Propriété intellectuelle</h2>
+      <p>Les contenus de ce site sont protégés par le droit de la propriété intellectuelle. Leur réutilisation nécessite l’autorisation des titulaires des droits, sauf exception légale.</p>
+    </article>
+  </div></section>
 </Layout>

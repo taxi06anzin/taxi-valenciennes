@@ -1,91 +1,22 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import WhatsAppForm from '../components/WhatsAppForm';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
-
+import Layout from "../layouts/Layout.astro";
+import CallPanel from "../components/CallPanel.astro";
+import { business } from "../data/business";
 ---
-
-<Layout 
-  title="Contact Taxi Valenciennes | Réservation & Devis"
-  description="Réservez votre taxi conventionné à Valenciennes par téléphone ou message. Service du lundi au vendredi 8h-18h ; nuit et week-end sur réservation 24h à l'avance."
->
-  <section class="bg-primary text-white py-16">
-    <div class="container mx-auto px-4 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Contactez-nous</h1>
-      <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8">
-        Une demande particulière ? Réservez en ligne à tout moment — notre service fonctionne du lundi au vendredi de 8h à 18h (nuit et week-end sur réservation 24h à l'avance).
-      </p>
+<Layout title="Contact Taxi Valenciennes | 06 63 03 95 16" description="Contact et horaires de Taxi Valenciennes : appelez le 06 63 03 95 16 du lundi au vendredi de 8 h à 18 h pour demander une course.">
+  <section class="bg-primary py-14 text-white"><div class="mx-auto max-w-3xl px-4 text-center">
+    <h1 class="mb-4 text-4xl font-bold">Contacter Taxi Valenciennes</h1>
+    <p class="text-lg">{business.hoursLabel}. {business.offHoursLabel}</p>
+  </div></section>
+  <section class="py-12"><div class="mx-auto grid max-w-5xl items-start gap-8 px-4 md:grid-cols-2">
+    <CallPanel />
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
+      <h2 class="mb-3 text-2xl font-bold text-primary">Avant d’appeler</h2>
+      <ul class="mb-5 list-disc space-y-2 pl-5">
+        <li>Préparez vos adresses de départ et d’arrivée.</li><li>Indiquez le jour, l’heure, le nombre de passagers et les bagages.</li>
+        <li>Pour un jour férié, appelez-nous pour vérifier la disponibilité.</li>
+      </ul>
+      <p>Consultez <a href="/zones/" class="underline">les communes desservies</a>, <a href="/tarifs/" class="underline">le barème du Nord</a> ou <a href="/services/medical/" class="underline">les démarches pour un transport prescrit</a>.</p>
     </div>
-  </section>
-
-  <section class="py-16">
-    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-start">
-      
-      <!-- Contact Info -->
-      <div class="space-y-8">
-        <div class="bg-white p-8 rounded-2xl shadow-lg">
-          <h2 class="text-2xl font-bold font-heading mb-8 text-primary">Coordonnées</h2>
-          
-          <div class="space-y-6">
-            <a href="tel:0663039516" class="flex items-center gap-4 group">
-              <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                <Phone className="w-6 h-6" />
-              </div>
-              <div>
-                <span class="block text-sm text-slate-500">Téléphone (réservation)</span>
-                <span class="text-xl font-bold text-slate-800">06 63 03 95 16</span>
-              </div>
-            </a>
-
-            <a href="mailto:contact@taxi-valenciennes.fr" class="flex items-center gap-4 group">
-              <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                <Mail className="w-6 h-6" />
-              </div>
-              <div>
-                <span class="block text-sm text-slate-500">Email</span>
-                <span class="text-xl font-bold text-slate-800">contact@taxi-valenciennes.fr</span>
-              </div>
-            </a>
-
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600">
-                <MapPin className="w-6 h-6" />
-              </div>
-              <div>
-                <span class="block text-sm text-slate-500">Zone d'intervention</span>
-                <span class="text-lg font-medium text-slate-800">Valenciennes et 30km alentours</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
-                <Clock className="w-6 h-6" />
-              </div>
-              <div>
-                <span class="block text-sm text-slate-500">Horaires de réservation</span>
-                <span class="text-lg font-medium text-slate-800 block">Lun - Ven : 8h - 18h</span>
-                <span class="text-xs text-amber-600 font-bold block mt-1">⚠️ Nuit & Week-end : Réservation 24h avant obligatoire</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-primary text-white p-8 rounded-2xl text-center">
-           <h3 class="font-bold text-xl mb-4">Besoin d'un taxi immédiatement ?</h3>
-           <p class="text-white/80 mb-6">
-             Le moyen le plus rapide est de nous appeler directement. Nous vous donnerons une heure d'arrivée précise.
-           </p>
-           <a href="tel:0663039516" class="inline-block bg-accent hover:bg-accent-dark text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform hover:scale-105">
-             📞 Appeler Maintenant
-           </a>
-        </div>
-      </div>
-
-      <!-- Form -->
-      <div class="lg:w-full">
-        <WhatsAppForm client:load />
-      </div>
-
-    </div>
-  </section>
+  </div></section>
 </Layout>

@@ -1,0 +1,10 @@
+---
+import { business } from "../data/business";
+const { title = "Demander une course" } = Astro.props;
+---
+<aside class="rounded-2xl bg-white p-5 sm:p-8 text-ink shadow-card">
+  <h2 class="text-xl font-bold text-primary mb-3">{title}</h2>
+  <p class="mb-4">Appelez-nous pour préciser votre trajet et le créneau souhaité. Le chauffeur confirme la disponibilité avant la course.</p>
+  <a href={business.phoneHref} class="min-h-11 inline-flex items-center justify-center rounded-full bg-primary px-4 py-3 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Appeler le {business.phoneLabel}</a>
+  <p class="mt-4 text-sm">{business.hoursLabel}. {business.offHoursLabel}</p>
+</aside>

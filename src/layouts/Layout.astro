@@ -13,9 +13,10 @@ interface Props {
 	title: string;
 	description?: string;
     city?: string;
+    service?: string;
 }
 
-const { title, description = "Taxi Valenciennes 24h/24 et VSL Conventionné CPAM. Déplacements toutes distances.", city } = Astro.props;
+const { title, description = "Taxi à Valenciennes sur réservation : courses locales, gare et aéroports. Demandez votre trajet par téléphone.", city, service } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,7 +25,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalURL} />
@@ -37,16 +38,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:image" content={new URL('assets/hero-bg.svg', Astro.site)} />
+		<meta property="og:image" content={new URL('assets/taxi-valenciennes-social.png', Astro.site)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={new URL('assets/hero-bg.svg', Astro.site)} />
-        <LocalBusinessSchema city={city} />
+		<meta name="twitter:image" content={new URL('assets/taxi-valenciennes-social.png', Astro.site)} />
+        <LocalBusinessSchema city={city} service={service} />
 	</head>
 	<body class="bg-surface text-ink font-sans antialiased selection:bg-accent selection:text-white">
+		<a href="#contenu" class="sr-only focus:not-sr-only focus:inline-block focus:p-3 focus:underline">Aller au contenu</a>
 		<Header />
-		<main>
+		<main id="contenu" tabindex="-1" class="scroll-mt-24">
 			<slot />
 		</main>
 		<Footer />

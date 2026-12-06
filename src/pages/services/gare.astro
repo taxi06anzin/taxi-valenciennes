@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CallPanel from "../../components/CallPanel.astro";
+---
+<Layout title="Taxi gare de Valenciennes | Aller ou retour sur réservation" description="Taxi sur réservation vers ou depuis la gare de Valenciennes, place de la Gare. Appelez le 06 63 03 95 16 pour convenir du rendez-vous." service="Taxi sur réservation vers ou depuis la gare de Valenciennes">
+  <section class="bg-primary text-white py-14"><div class="mx-auto max-w-3xl px-4 text-center">
+    <h1 class="text-4xl font-bold mb-4">Taxi gare de Valenciennes</h1>
+    <p class="text-lg">Pour prendre votre train ou continuer votre trajet après l’arrivée, convenez de votre prise en charge par téléphone.</p>
+  </div></section>
+  <section class="py-12"><div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2 items-start px-4">
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-8">
+      <h2 class="text-2xl font-bold text-primary mb-3">Vous allez à la gare ?</h2>
+      <p class="mb-5">Indiquez votre adresse de départ, l’heure du train et le nombre de bagages. Le chauffeur confirme l’heure de prise en charge. Prévoyez une marge pour rejoindre votre quai.</p>
+      <h2 class="text-2xl font-bold text-primary mb-3">Vous arrivez en train ?</h2>
+      <p class="mb-5">Donnez l’heure prévue d’arrivée, votre destination et, si vous l’avez, le numéro du train. La gare est située <a class="underline" href="https://www.garesetconnexions.sncf/fr/gares-services/valenciennes/infos-pratiques">place de la Gare, 59300 Valenciennes</a>. Le point de rendez-vous est confirmé par le chauffeur ; ce service n’est pas une prise en charge en station sans réservation.</p>
+      <p>En cas de retard, appelez dès que possible. Consultez le <a class="underline" href="/tarifs/">barème des courses de taxi</a>.</p>
+    </div><CallPanel title="Demander un trajet gare" />
+  </div></section>
+</Layout>

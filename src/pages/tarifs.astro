@@ -1,146 +1,34 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import WhatsAppForm from '../components/WhatsAppForm';
-import { Briefcase, Clock, Map, Star } from 'lucide-react';
+import Layout from "../layouts/Layout.astro";
+import CallPanel from "../components/CallPanel.astro";
+const rows = [
+  { code: "A", period: "Jour", trip: "Aller et retour avec le client", price: "1,22 €" },
+  { code: "B", period: "Nuit, dimanche ou jour férié", trip: "Aller et retour avec le client", price: "1,56 €" },
+  { code: "C", period: "Jour", trip: "Un seul des deux trajets avec le client, l’autre à vide", price: "2,44 €" },
+  { code: "D", period: "Nuit, dimanche ou jour férié", trip: "Un seul des deux trajets avec le client, l’autre à vide", price: "3,12 €" },
+];
 ---
-
-<Layout 
-  title="Taxi Valenciennes | Tarifs Officiels 2025 et Devis"
-  description="Consultez les tarifs officiels de Taxi Valenciennes. Devis gratuit pour longues distances. Tarifs préfectoraux du Nord (59)."
->
-  <section class="bg-primary text-white py-16">
-    <div class="container mx-auto px-4 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Tarifs & Devis</h1>
-      <p class="text-xl text-white/80 max-w-2xl mx-auto mb-8">
-        Transparence totale. Nos tarifs respectent strictement la réglementation préfectorale du Nord.
-      </p>
+<Layout title="Tarifs taxi Valenciennes | Barème Nord 2026" description="Tarifs maximaux du taxi à Valenciennes : barème 2026, prix au kilomètre, prise en charge, attente et suppléments. Estimation au 06 63 03 95 16.">
+  <section class="bg-primary py-14 text-white"><div class="mx-auto max-w-3xl px-4 text-center"><h1 class="mb-4 text-4xl font-bold">Tarifs taxi à Valenciennes</h1><p class="text-lg">Barème du Nord 2026 et demande d’estimation par téléphone.</p></div></section>
+  <section class="py-12"><div class="mx-auto max-w-6xl px-4 grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 items-start">
+    <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-7">
+      <h2 class="mb-3 text-2xl font-bold text-primary">Barème préfectoral 2026</h2>
+      <p class="mb-5">Tarifs maximaux TTC de l’<a class="font-semibold underline" href="https://www.taxis-de-france.com/arretesprefectoraux/2026/59.pdf#page=2">arrêté du Nord du 2 février 2026</a>. Le tarif de jour s’applique de 7 h à 19 h hors dimanches et jours fériés. Ces périodes ne sont pas nos horaires de service.</p>
+      <table class="w-full table-fixed text-sm mb-6">
+        <caption class="text-left pb-3 font-bold">Tarifs kilométriques maximaux</caption>
+        <thead><tr class="border-b border-slate-200 text-left"><th scope="col" class="w-[18%] p-2">Tarif</th><th scope="col" class="p-2">Conditions</th><th scope="col" class="w-[29%] p-2 text-right">Prix/km</th></tr></thead>
+        <tbody class="divide-y divide-slate-200">{rows.map(row => <tr class="align-top"><th scope="row" class="p-2 text-left">{row.code}</th><td class="p-2"><strong>{row.period}</strong><br />{row.trip}</td><td class="p-2 text-right font-bold whitespace-nowrap">{row.price}</td></tr>)}</tbody>
+      </table>
+      <h2 class="mb-3 text-xl font-bold text-primary">Prise en charge, attente et suppléments</h2>
+      <ul class="list-disc space-y-2 pl-5">
+        <li>Prise en charge : <strong>2,80 €</strong>. Incrément du compteur : <strong>0,10 €</strong>.</li>
+        <li>Minimum de perception : <strong>8,00 €</strong>, suppléments inclus.</li>
+        <li>Attente ou marche lente : <strong>26,20 €/h</strong> de 7 h à 19 h et <strong>34,10 €/h</strong> de 19 h à 7 h.</li>
+        <li><strong>4,00 €</strong> par personne à partir du cinquième passager.</li>
+        <li><strong>2,00 €</strong> par bagage concerné en cas de portage extérieur nécessaire, ou lorsqu’un passager a plus de trois valises ou l’équivalent.</li>
+      </ul>
+      <p class="mt-5">Une estimation n’est ni un prix garanti ni un plafond. Le montant dépend du compteur, des conditions du trajet et des suppléments applicables. Pour un trajet prescrit, consultez <a class="underline" href="/services/medical/">les conditions du taxi conventionné</a>.</p>
     </div>
-  </section>
-
-  <section class="py-16">
-    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-12">
-      
-      <div class="space-y-8">
-        <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-accent">
-          <h2 class="text-2xl font-bold font-heading mb-6 text-slate-800">Tarifs Réglementés 2025</h2>
-          
-          <div class="space-y-6">
-            <div class="flex justify-between items-end border-b pb-2">
-              <div>
-                <span class="block font-bold text-lg">Prise en charge</span>
-                <span class="text-sm text-slate-500">Montant de départ au compteur</span>
-              </div>
-              <span class="text-2xl font-bold text-accent">2,70 €</span>
-            </div>
-
-            <div class="flex justify-between items-end border-b pb-2">
-              <div>
-                <span class="block font-bold text-lg">Tarif A (Jour / Aller-Retour)</span>
-                <span class="text-sm text-slate-500">Du Lundi au Samedi (7h-19h)</span>
-              </div>
-              <span class="text-2xl font-bold text-primary">1,21 €<span class="text-sm font-normal text-slate-400">/km</span></span>
-            </div>
-
-            <div class="flex justify-between items-end border-b pb-2">
-              <div>
-                <span class="block font-bold text-lg">Tarif B (Nuit / Aller-Retour)</span>
-                <span class="text-sm text-slate-500">Dimanche, Fériés et Nuit (19h-7h)</span>
-              </div>
-              <span class="text-2xl font-bold text-primary">1,55 €<span class="text-sm font-normal text-slate-400">/km</span></span>
-            </div>
-
-            <div class="flex justify-between items-end border-b pb-2">
-              <div>
-                <span class="block font-bold text-lg">Tarif C (Jour / Aller Simple)</span>
-                <span class="text-sm text-slate-500">Du Lundi au Samedi (7h-19h)</span>
-              </div>
-              <span class="text-2xl font-bold text-primary">2,42 €<span class="text-sm font-normal text-slate-400">/km</span></span>
-            </div>
-
-            <div class="flex justify-between items-end border-b pb-2">
-              <div>
-                <span class="block font-bold text-lg">Tarif D (Nuit / Aller Simple)</span>
-                <span class="text-sm text-slate-500">Dimanche, Fériés et Nuit (19h-7h)</span>
-              </div>
-              <span class="text-2xl font-bold text-primary">3,10 €<span class="text-sm font-normal text-slate-400">/km</span></span>
-            </div>
-            
-            <div class="bg-slate-50 p-4 rounded-lg text-sm text-slate-600 mt-4">
-              <p class="font-bold mb-2">Suppléments & Minimums :</p>
-              <ul class="list-disc pl-4 space-y-1">
-                <li>Minimum de perception par course : <strong>8,00 €</strong></li>
-                <li>Heure d'attente Jour (7h-19h) : <strong>26,00 €</strong></li>
-                <li>Heure d'attente Nuit (19h-7h) : <strong>33,50 €</strong></li>
-                <li>Supplément 5ème passager : <strong>4,00 €</strong></li>
-                <li>Supplément bagages encombrants : <strong>2,00 €</strong></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-blue-50 p-6 rounded-xl">
-          <h3 class="font-bold text-blue-900 mb-2">💡 Bon à savoir</h3>
-          <p class="text-blue-800 text-sm">
-            Pour les trajets longue distance (Aéroports, Paris, Bruxelles...), nous pouvons vous proposer un <strong>forfait fixe</strong> avantageux. N'hésitez pas à demander un devis.
-          </p>
-        </div>
-      </div>
-
-      <!-- Simulator / Contact -->
-      <div class="lg:pl-8">
-        <div class="bg-primary text-white p-8 rounded-2xl mb-8">
-          <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
-            <Map className="text-accent" /> Estimation de trajet
-          </h3>
-          <p class="mb-6 text-white/80">
-            Le prix final dépend de la circulation et de l'itinéraire exact. Pour un prix ferme, contactez-nous.
-          </p>
-          <div class="grid grid-cols-2 gap-4 text-center">
-             <div class="bg-white/10 p-3 rounded-lg">
-                <span class="block text-accent font-bold">Gare Lille</span>
-                <span class="text-sm">~ 90-110 €</span>
-             </div>
-             <div class="bg-white/10 p-3 rounded-lg">
-                <span class="block text-accent font-bold">Aéroport Lesquin</span>
-                <span class="text-sm">~ 85-100 €</span>
-             </div>
-             <div class="bg-white/10 p-3 rounded-lg">
-                <span class="block text-accent font-bold">Charleroi</span>
-                <span class="text-sm">~ 130-150 €</span>
-             </div>
-             <div class="bg-white/10 p-3 rounded-lg">
-                <span class="block text-accent font-bold">Bruxelles</span>
-                <span class="text-sm">~ 160-190 €</span>
-             </div>
-          </div>
-        </div>
-        
-        <WhatsAppForm client:load />
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FAQ Tarifs -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4 max-w-3xl">
-      <h2 class="text-3xl font-bold font-heading text-primary mb-8 text-center">Questions fréquentes — Tarifs</h2>
-      <div class="space-y-4">
-        {[
-          { q: "Les tarifs sont-ils réglementés ?", a: "Oui. Nos tarifs respectent strictement l'arrêté préfectoral du Nord (59) : prise en charge 2,70 €, tarifs au kilomètre A/B/C/D et minimum de perception de 8 €. Le compteur horokilométrique est obligatoire et contrôlé." },
-          { q: "Comment est calculé le prix d'une course ?", a: "Le prix dépend de la distance, de l'horaire (jour/nuit, dimanche et jours fériés) et du type de trajet (aller simple ou aller-retour). Pour les longues distances (aéroports, Paris, Bruxelles), nous proposons un forfait fixe sur devis." },
-          { q: "Le transport médical est-il payant ?", a: "En transport conventionné CPAM avec prescription médicale, vous ne réglez rien en ALD (tiers payant intégral). Nous facturons directement votre caisse d'Assurance Maladie." },
-          { q: "Acceptez-vous la carte bancaire ?", a: "Oui, le règlement par carte bancaire et en espèces est accepté pour les courses privées. Demandez votre reçu au chauffeur." },
-        ].map(item => (
-          <details class="group bg-surface rounded-xl shadow-soft border border-slate-100 p-5">
-            <summary class="font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4">
-              {item.q}
-              <span class="text-accent group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-            </summary>
-            <p class="mt-3 text-ink/75 leading-relaxed">{item.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+    <CallPanel title="Demander une estimation" />
+  </div></section>
 </Layout>
